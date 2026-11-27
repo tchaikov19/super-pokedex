@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokédex sencilla</title>
+  <meta name="description" content="Una web sencilla con información e imágenes de algunos Pokémon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <span class="pokeball" aria-hidden="true"></span>
+    <h1>Pokédex sencilla</h1>
+    <p>Ocho Pokémon famosos, con su imagen y algunos datos.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-filtro" class="filtros">
+      <h2 id="titulo-filtro">Filtrar por tipo</h2>
+      <div class="botones" role="group" aria-label="Tipos de Pokémon">
+        <button type="button" class="chip activo" data-tipo="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="chip" data-tipo="Eléctrico" aria-pressed="false">Eléctrico</button>
+        <button type="button" class="chip" data-tipo="Fuego" aria-pressed="false">Fuego</button>
+        <button type="button" class="chip" data-tipo="Planta" aria-pressed="false">Planta</button>
+        <button type="button" class="chip" data-tipo="Agua" aria-pressed="false">Agua</button>
+        <button type="button" class="chip" data-tipo="Normal" aria-pressed="false">Normal</button>
+        <button type="button" class="chip" data-tipo="Fantasma" aria-pressed="false">Fantasma</button>
+        <button type="button" class="chip" data-tipo="Psíquico" aria-pressed="false">Psíquico</button>
+      </div>
+      <p id="contador" aria-live="polite">Mostrando 8 Pokémon</p>
+    </section>
+
+    <section aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista" class="oculto">Lista de Pokémon</h2>
+      <div class="rejilla" id="rejilla">
+
+        <article class="tarjeta" data-tipos="Planta Veneno">
+          <figure>
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Bulbasaur, un Pokémon verde con una planta en la espalda" width="475" height="475" loading="lazy">
+            <figcaption>Nº 001</figcaption>
+          </figure>
+          <h3>Bulbasaur</h3>
+          <p class="tipos"><span>Planta</span> <span>Veneno</span></p>
+          <p>Lleva una semilla en la espalda que crece junto con él.</p>
+          <dl>
+            <div><dt>Altura</dt><dd>0,7 m</dd></div>
+            <div><dt>Peso</dt><dd>6,9 kg</dd></div>
+          </dl>
+        </article>
+
+        <article class="tarjeta" data-tipos="Fuego">
+          <figure>
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" alt="Charmander, un Pokémon naranja con una llama en la cola" width="475" height="475" loading="lazy">
+            <figcaption>Nº 004</figcaption>
+          </figure>
+          <h3>Charmander</h3>
+          <p class="tipos"><span>Fuego</span></p>
+          <p>La llama de su cola muestra cómo se siente.</p>
+          <dl>
+            <div><dt>Altura</dt><dd>0,6 m</dd></div>
+            <div><dt>Peso</dt><dd>8,5 kg</dd></div>
+          </dl>
+        </article>
+
+        <article class="tarjeta" data-tipos="Agua">
+          <figure>
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt="Squirtle, una pequeña tortuga azul con caparazón" width="475" height="475" loading="lazy">
+            <figcaption>Nº 007</figcaption>
+          </figure>
+          <h3>Squirtle</h3>
+          <p class="tipos"><span>Agua</span></p>
+          <p>Se esconde en su caparazón para protegerse y lanza chorros de agua.</p>
+          <dl>
+            <div><dt>Altura</dt><dd>0,5 m</dd></div>
+            <div><dt>Peso</dt><dd>9,0 kg</dd></div>
+          </dl>
+        </article>
+
+        <article class="tarjeta" data-tipos="Eléctrico">
+          <figure>
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu, un Pokémon amarillo con mejillas rojas y cola en forma de rayo" width="475" height="475" loading="lazy">
+            <figcaption>Nº 025</figcaption>
+          </figure>
+          <h3>Pikachu</h3>
+          <p class="tipos"><span>Eléctrico</span></p>
+          <p>Guarda electricidad en las mejillas y la libera cuando se siente en peligro.</p>
+          <dl>
+            <div><dt>Altura</dt><dd>0,4 m</dd></div>
+            <div><dt>Peso</dt><dd>6,0 kg</dd></div>
+          </dl>
+        </article>
+
+        <article class="tarjeta" data-tipos="Fantasma Veneno">
+          <figure>
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png" alt="Gengar, un Pokémon morado con una sonrisa grande" width="475" height="475" loading="lazy">
+            <figcaption>Nº 094</figcaption>
+          </figure>
+          <h3>Gengar</h3>
+          <p class="tipos"><span>Fantasma</span> <span>Veneno</span></p>
+          <p>Es un Pokémon fantasma al que le gusta esconderse en la oscuridad.</p>
+          <dl>
+            <div><dt>Altura</dt><dd>1,5 m</dd></div>
+            <div><dt>Peso</dt><dd>40,5 kg</dd></div>
+          </dl>
+        </article>
+
+        <article class="tarjeta" data-tipos="Normal">
+          <figure>
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="Eevee, un Pokémon marrón con una gran cola peluda y orejas largas" width="475" height="475" loading="lazy">
+            <figcaption>Nº 133</figcaption>
+          </figure>
+          <h3>Eevee</h3>
+          <p class="tipos"><span>Normal</span></p>
+          <p>Puede evolucionar de muchas formas distintas.</p>
+          <dl>
+            <div><dt>Altura</dt><dd>0,3 m</dd></div>
+            <div><dt>Peso</dt><dd>6,5 kg</dd></div>
+          </dl>
+        </article>
+
+        <article class="tarjeta" data-tipos="Normal">
+          <figure>
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png" alt="Snorlax, un Pokémon grande y azul oscuro dormido" width="475" height="475" loading="lazy">
+            <figcaption>Nº 143</figcaption>
+          </figure>
+          <h3>Snorlax</h3>
+          <p class="tipos"><span>Normal</span></p>
+          <p>Duerme casi todo el día y come muchísimo.</p>
+          <dl>
+            <div><dt>Altura</dt><dd>2,1 m</dd></div>
+            <div><dt>Peso</dt><dd>460 kg</dd></div>
+          </dl>
+        </article>
+
+        <article class="tarjeta" data-tipos="Psíquico">
+          <figure>
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png" alt="Mewtwo, un Pokémon legendario de color blanco y morado" width="475" height="475" loading="lazy">
+            <figcaption>Nº 150</figcaption>
+          </figure>
+          <h3>Mewtwo</h3>
+          <p class="tipos"><span>Psíquico</span></p>
+          <p>Pokémon legendario creado en un laboratorio a partir del ADN de Mew.</p>
+          <dl>
+            <div><dt>Altura</dt><dd>2,0 m</dd></div>
+            <div><dt>Peso</dt><dd>122 kg</dd></div>
+          </dl>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Web de fans hecha como práctica. Pokémon es una marca de Nintendo, Game Freak y The Pokémon Company. Imágenes: PokeAPI.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
